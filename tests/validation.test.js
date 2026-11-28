@@ -14,7 +14,7 @@ test("rejects malformed or unsupported RPC endpoints", () => {
 });
 
 test("rejects credentials, fragments, and embedded whitespace", () => {
-  for (const value of ["https://user:secret@rpc.example", "https://rpc.example/#fragment", "https://bad host/rpc"]) {
+  for (const value of ["https://user:secret@rpc.example", "https://rpc.example/#fragment", "https://bad host/rpc", "https://rpc.example/path with space", "https://rpc.example/?token=bad value"]) {
     assert.throws(() => validateRpcUrl(value), /SWTR_RPC_URL/);
   }
 });
