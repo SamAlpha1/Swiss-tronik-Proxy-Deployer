@@ -2,7 +2,7 @@ export function validateRpcUrl(value) {
   if (typeof value !== "string" || value.trim().length === 0) {
     throw new Error("SWTR_RPC_URL is required.");
   }
-  if (/\\s/.test(value)) {
+  if (/\s/.test(value)) {
     throw new Error("SWTR_RPC_URL must not contain whitespace.");
   }
   let parsed;
