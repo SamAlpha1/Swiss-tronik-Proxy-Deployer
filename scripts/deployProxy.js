@@ -1,18 +1,10 @@
 import hre from "hardhat";
+import { validateRpcUrl } from "./validation.js";
 import { upgrades } from "@openzeppelin/hardhat-upgrades";
 
 async function main() {
   const rpcUrl = (process.env.SWTR_RPC_URL || "https://json-rpc.testnet.swisstronik.com/").trim();
-  let parsedRpcUrl;
-  try {
-    parsedRpcUrl = new URL(rpcUrl);
-  } catch {
-    throw new Error("SWTR_RPC_URL must be a valid absolute HTTP(S) URL.");
-  }
-  if (!["http:", "https:"].includes(parsedRpcUrl.protocol) || !parsedRpcUrl.hostname
-      || parsedRpcUrl.username || parsedRpcUrl.password || parsedRpcUrl.hash) {
-    throw new Error("SWTR_RPC_URL must use HTTP(S), include a hostname, and omit credentials and fragments.");
-  }
+  validateRpcUrl(rpcUrl);
 
   const privateKey = process.env.PRIVATE_KEY;
   if (!privateKey || !/^0x[0-9a-fA-F]{64}$/.test(privateKey)) {
