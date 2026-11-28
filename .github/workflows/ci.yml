@@ -27,5 +27,7 @@ jobs:
           node --check scripts/deployProxy.js
           node --check scripts/readMessage.js
           node --check scripts/writeMessage.js
+      - name: Test RPC endpoint validation
+        run: node --test tests/*.test.js
       - name: Compile contracts
         run: npm run compile
