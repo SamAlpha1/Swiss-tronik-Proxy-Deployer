@@ -14,7 +14,7 @@
     "@nomicfoundation/hardhat-ethers": "4.2.3",
     "@openzeppelin/hardhat-upgrades": "4.1.0",
     "ethers": "6.17.0",
-    "hardhat": "3.23.0"
+    "hardhat": "3.24.0"
   },
   "dependencies": {
     "@openzeppelin/contracts": "4.9.6",
